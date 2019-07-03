@@ -1,0 +1,19 @@
+{
+    "configurations": [
+        {
+            "name": "Win32",
+            "includePath": [
+                "C:\\Users\\Thije\\AppData\\Local\\Arduino15\\packages\\industruino\\tools\\**",
+                "C:\\Users\\Thije\\Resilio Sync\\My Projects\\Arduino\\libraries\\**",
+                "C:\\Users\\Thije\\AppData\\Local\\Arduino15\\packages\\industruino\\hardware\\samd\\1.0.1\\**",
+                "C:\\Users\\Thije\\Resilio Sync\\Studie\\Aquabattery\\BMS\\BMS\\lib\\**",
+                "C:\\Users\\Thije\\Resilio Sync\\Studie\\Aquabattery\\BMS\\BMS\\include\\**",
+                "C:\\Users\\THIJE\\AppData\\Local\\Arduino15\\packages\\industruino\\hardware\\samd\\1.0.1\\**",
+                "C:\\Users\\THIJE\\AppData\\Local\\Arduino15\\packages\\industruino\\tools\\**"
+            ],
+            "forcedInclude": [],
+            "intelliSenseMode": "msvc-x64"
+        }
+    ],
+    "version": 4
+}

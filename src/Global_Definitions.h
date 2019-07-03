@@ -1,0 +1,8 @@
+#ifndef GLOBAL_DEFINITIONS_H
+#define GLOBAL_DEFINITIONS_H
+
+#define GLOBAL_DATATYPE uint16_t
+#define GLOBAL_BOOL_DATATYPE bool
+
+
+#endif

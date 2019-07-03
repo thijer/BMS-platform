@@ -1,0 +1,7 @@
+{
+    "sketch": "BMS.ino",
+    "board": "industruino:samd:industruino_d21g",
+    "output": "../build",
+    "port": "COM10",
+    "programmer": "AVR ISP"
+}
