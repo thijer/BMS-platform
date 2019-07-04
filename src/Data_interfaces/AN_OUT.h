@@ -6,7 +6,7 @@
 class AN_OUT
 {
 	public:
-	virtual BMS_ERROR Set(uint16_t state) = 0;
+	virtual BMS_ERROR Set(BMS_DATA_TYPE state) = 0;
 	virtual void Init() = 0;
 	
 	protected:

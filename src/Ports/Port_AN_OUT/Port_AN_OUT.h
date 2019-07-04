@@ -7,19 +7,18 @@
 #include "../../include/BMS_Error.h"
 
 
-
 class Port_AN_OUT: public AN_OUT
 {
 	public:
 	Port_AN_OUT(uint8_t port, Mode Signalmode = VOLTAGESIGNAL);
 	~Port_AN_OUT();
 	void Init();
-	BMS_ERROR Set(uint16_t state);
+	BMS_ERROR Set(BMS_DATA_TYPE state);
 	protected:
 	
 	private:
 	bool mInitialized;
-	uint16_t mLatestVal;
+	BMS_DATA_TYPE mLatestVal;
 	uint16_t mDAC_Value;
 	uint8_t mPort;
 	Mode mMode;

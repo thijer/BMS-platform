@@ -23,10 +23,10 @@ void Port_AN_OUT::Init()
     }
 }
 
-BMS_ERROR Port_AN_OUT::Set(uint16_t state)
+BMS_ERROR Port_AN_OUT::Set(BMS_DATA_TYPE state)
 {
     mLatestVal = state;
-    mDAC_Value = (mLatestVal * 4096) / 65536;
+    mDAC_Value = (mLatestVal * 4096) / BMS_DATA_MAXVAL;
     Indio.analogWrite(int(mPort), mDAC_Value, false);
     return ERR_NO_BMS_ERROR;
 }

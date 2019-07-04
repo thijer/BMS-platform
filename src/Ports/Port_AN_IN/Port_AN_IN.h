@@ -14,14 +14,14 @@ class Port_AN_IN: public AN_IN
 	~Port_AN_IN();
 	void Init();
     void Setmode(Mode mode);
-    BMS_ERROR Get(uint16_t* value);
+    BMS_ERROR Get(BMS_DATA_TYPE* value);
 	
 	protected:
 	
 	private:
-	uint8_t resolution = 12;
+	uint8_t mResolution = 12;
 	bool mInitialized;
-	uint16_t mLatestVal = 0;
+	BMS_DATA_TYPE mLatestVal = 0;
     uint8_t mPort;
     Mode mMode;
 };

@@ -9,10 +9,10 @@
 class Modbus_AN_IN: public AN_IN
 {
 	public:
-	Modbus_AN_IN(ModbusDevice& Device, uint16_t Register, Register_t RegType);
+	Modbus_AN_IN(ModbusDevice& Device, uint16_t Register, Register_t RegType, uint8_t nRegs = 1, bool wordshift  = false);
 	~Modbus_AN_IN();
 	// uint16_t Get();
-	BMS_ERROR Get(uint16_t* value);
+	BMS_ERROR Get(BMS_DATA_TYPE* value);
 	void Init();
 	
 	protected:
@@ -21,6 +21,8 @@ class Modbus_AN_IN: public AN_IN
 	ModbusDevice* mDevice;
 	uint16_t mRegister;
 	Register_t mRegisterType;
+	uint8_t mNRegs;
+	bool mWordshift;
 };
 
 #endif

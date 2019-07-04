@@ -15,20 +15,6 @@
 #include "src/Peripherals.h"
 
 
-
-
-
-#ifdef DATAVISUALIZATION
-	#include <Thing.h>
-	// Thingsboard data visualization required objects
-	EthernetClient HMIclient;
-	// const char* accesstoken = "L1hz0JFxReGQ7TUn5VQs";
-	Thing HMI("192.168.0.100", "L1hz0JFxReGQ7TUn5VQs");
-
-	DoubleProperty Pres1("Pressure Salt (mBar)", TELEMETRY);
-	DoubleProperty Pres2("Pressure Acid (mBar)", TELEMETRY);
-#endif
-
 #ifdef LCDVISUALIZATION
 	#include <UC1701.h>
 	// Industruino LCD objects
@@ -46,15 +32,11 @@ void setup()
 {
 	RegisterComponents();
 
-	#ifdef DATAVISUALIZATION
-		HMI.Init(HMIclient);
-		HMI.Register(Pres1);
-		HMI.Register(Pres2);
-	#endif
+	
 	
 	// Initialize serial debugging
   	DEBUG.begin(115200);
-	delay(2000);
+	delay(4000);
 	
 	#ifdef LCDVISUALIZATION
 		// Initialize LCD
@@ -69,6 +51,7 @@ void setup()
 
 	// Initialize components
 	BMS.Init();
+	DEBUG.println("Initialized");
 }
 
 void loop()
@@ -105,10 +88,10 @@ void loop()
 
 void UpdateSerial()
 {
-	DEBUG.print("Pressure1, raw: \t");
-	DEBUG.println(Pressure1.GetRaw());
-	DEBUG.print("Pressure1, Real:\t");
-	DEBUG.println(Pressure1.GetReal());
+	DEBUG.print("Conduct1, raw: \t");
+	DEBUG.println(Conduct1.GetRaw());
+	DEBUG.print("Conduct1, Real:\t");
+	DEBUG.println(Conduct1.GetReal(), 4);
 	
 	DEBUG.print("Pressure2, raw: \t");
 	DEBUG.println(Pressure2.GetRaw());
@@ -130,11 +113,13 @@ void UpdateSerial()
 	void UpdateDisp()
 	{
 		#define OFFSET 10
-		lcd.setCursor(OFFSET,0);
-		lcd.print(Pressure1.GetName());
-		lcd.setCursor(OFFSET,1);
-		lcd.print(Pressure1.GetReal());
-		
+		#ifdef BMS_MODBUS
+			lcd.setCursor(OFFSET,0);
+			lcd.print(Conduct1.GetName());
+			lcd.setCursor(OFFSET,1);
+			lcd.print(Conduct1.GetReal(), 4);
+		#endif
+
 		lcd.setCursor(OFFSET,2);
 		lcd.print(Pressure2.GetName());
 		lcd.setCursor(OFFSET,3);

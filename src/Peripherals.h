@@ -14,9 +14,21 @@ Handler BMS;
 // in the range 0-3
 #define N_ANALOGBOARDS 0
 #define BMS_INDUSTRUINO
-// #define BMS_MODBUS
+#define BMS_MODBUS
 // #define BMS_MODBUSTCP
 // #define BMS_MODBUSRTU
+// #define DATAVISUALIZATION
+
+#ifdef DATAVISUALIZATION
+	#include <Thing.h>
+	// Thingsboard data visualization required objects
+	EthernetClient HMIclient;
+	// const char* accesstoken = "L1hz0JFxReGQ7TUn5VQs";
+	Thing HMI("192.168.0.100", "L1hz0JFxReGQ7TUn5VQs");
+
+	DoubleProperty Pres1("Pressure Salt (mBar)", TELEMETRY);
+	DoubleProperty Pres2("Pressure Acid (mBar)", TELEMETRY);
+#endif
 
 #ifdef BMS_INDUSTRUINO
     #include "Ports/Ports.h"
@@ -93,7 +105,7 @@ Handler BMS;
 #endif
 
 #if defined(BMS_MODBUSRTU) || defined(BMS_MODBUSTCP)
-    
+
 #endif
 
 #ifdef BMS_MODBUS
@@ -103,20 +115,21 @@ Handler BMS;
     #include "Modbus/ModbusRTUInitializer/ModbusRTUInitializer.h"
     
     #define BMS_MODBUSRTU_BAUD 19200
-    EthernetClient HMIClient;
-    ModbusDevice HMIUnit(HMIClient, IPAddress(192,168,178,121));
-    ModbusDevice ConductivityUnit(240);
+    // EthernetClient HMIClient;
+    // ModbusDevice HMIUnit(HMIClient, IPAddress(192,168,178,121));
+    ModbusDevice ConductivityUnit(1);
     
     // HMI
         // all required registers from the conductivity unit
-        Modbus_AN_IN HOLDINGREG1(HMIUnit, 400001, HoldingReg);
+        // Modbus_AN_IN HOLDINGREG1(HMIUnit, 400001, HoldingReg);
     // 
 
-    // Conductivity unit
-        // all required registers from the conductivity unit
-        Modbus_AN_IN HOLDINGREG2(ConductivityUnit, 2, HoldingReg);
-        
+    // all required registers from the conductivity unit
+        Modbus_AN_IN ANALYSIS1(ConductivityUnit, 5701, HoldingReg, 2, true);
+        Sensor Conduct1("Cond. Base (mS/cm)", ANALYSIS1, 4000, 0, false);
     //
+
+
 #endif
 
 // Define here all the sensor objects to be used in the BMS
@@ -136,10 +149,17 @@ void RegisterComponents()
         BMS.Add(EthInterface);
     #endif
 
+    #ifdef DATAVISUALIZATION
+		HMI.Init(HMIclient);
+		HMI.Register(Pres1);
+		HMI.Register(Pres2);
+	#endif
+    
     #ifdef BMS_MODBUS
         ModbusRTUClient.begin(BMS_MODBUSRTU_BAUD);
-        BMS.Add(HMIUnit);
+        // BMS.Add(HMIUnit);
         BMS.Add(ConductivityUnit);
+        BMS.Add(Conduct1);
     #endif
 
     #if N_ANALOGBOARDS > 0

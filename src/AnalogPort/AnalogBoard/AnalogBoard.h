@@ -53,7 +53,7 @@ class Analogboard: public Entity
     void Update();
     BMS_ERROR GetError();
 
-    BMS_ERROR Get(uint8_t port, uint16_t* value);
+    BMS_ERROR Get(uint8_t port, BMS_DATA_TYPE* value);
     void Setmode(uint8_t port, Mode mode);      // Change input mode (4-20mA / 0-10V)
     Mode Getmode(uint8_t port);                 // Returns the current input mode.
     // bool SetConfig();

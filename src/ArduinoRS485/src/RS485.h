@@ -22,8 +22,8 @@
 
 #include <Arduino.h>
 
-#ifdef PIN_SERIAL1_TX
-#define RS485_DEFAULT_TX_PIN PIN_SERIAL1_TX
+#ifdef PIN_SERIAL_TX
+#define RS485_DEFAULT_TX_PIN PIN_SERIAL_TX
 #else
 #define RS485_DEFAULT_TX_PIN 1 
 #endif
@@ -32,8 +32,8 @@
 #define RS845_DEFAULT_DE_PIN 2
 #define RS845_DEFAULT_RE_PIN -1
 #else
-#define RS845_DEFAULT_DE_PIN A6
-#define RS845_DEFAULT_RE_PIN A5
+#define RS845_DEFAULT_DE_PIN 9
+#define RS845_DEFAULT_RE_PIN -1
 #endif
 
 class RS485Class : public Stream {

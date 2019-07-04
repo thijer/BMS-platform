@@ -27,18 +27,6 @@ Actuator::~Actuator()
 	
 }
 
-void Actuator::Update()
-{
-    if(mMode == ACT_AN_OUT)
-    {
-        mLatestError = mAnOutput->Set(mSetpoint);
-    }
-    else
-    {
-        mLatestError = mDigOutput->Set(bool(mSetpoint));
-    }
-}
-
 void Actuator::Init()
 {
     if(mMode == ACT_AN_OUT)
@@ -68,7 +56,7 @@ void Actuator::SetOutputRange(double NewUpperLimit, double NewLowerLimit)
     mUpperLimit = NewUpperLimit;
 }
 
-void Actuator::SetRaw(uint16_t setpoint)
+void Actuator::SetRaw(BMS_DATA_TYPE setpoint)
 {
     mSetpoint = setpoint;
 }
@@ -81,7 +69,7 @@ void Actuator::SetReal(double setpoint)
 
 void Actuator::SetBool(bool setpoint)
 {
-    mSetpoint = uint16_t(setpoint);
+    mSetpoint = BMS_DATA_TYPE(setpoint);
 }
 
 void Actuator::SetValue()
@@ -96,8 +84,8 @@ void Actuator::SetValue()
     }
 }
 
-uint16_t Actuator::Convert_Real_to_Raw(double value)
+BMS_DATA_TYPE Actuator::Convert_Real_to_Raw(double value)
 {
-    double temp = ((value - mLowerLimit) / (mUpperLimit - mLowerLimit)) * 65536.0;
-    return uint16_t(temp);
+    double temp = ((value - mLowerLimit) / (mUpperLimit - mLowerLimit)) * double(BMS_DATA_MAXVAL);
+    return BMS_DATA_TYPE(temp);
 }

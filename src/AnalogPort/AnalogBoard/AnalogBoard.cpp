@@ -37,19 +37,21 @@ void Analogboard::Init()
 
 
 
-BMS_ERROR Analogboard::Get(uint8_t port, uint16_t* value)
+BMS_ERROR Analogboard::Get(uint8_t port, BMS_DATA_TYPE* value)
 {
     if(port > 7) return ERR_ANALOGBOARD_WRONG_PORT;
     uint8_t byte1, byte2, current_reg;
     Wire.beginTransmission(mADC_addr[port]);
     Wire.write(mADC_config[port]);
     Wire.requestFrom(mADC_addr[port], 3);
+    
     while(Wire.available() < 3) {} // Blocking
     byte1 = Wire.read();
     byte2 = Wire.read();
     current_reg = Wire.read();
     Wire.endTransmission();
-    uint16_t temp = 0;
+    
+    BMS_DATA_TYPE temp = 0;
     temp = (byte1 << 8) | byte2;
     *value = temp;
     return ERR_NO_BMS_ERROR;

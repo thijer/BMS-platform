@@ -23,7 +23,7 @@ Port_AN_IN::~Port_AN_IN()
 void Port_AN_IN::Setmode(Mode mode)
 {
     mMode = mode;
-    Indio.setADCResolution(16);
+    Indio.setADCResolution(mResolution);
     if(mMode == VOLTAGESIGNAL) Indio.analogReadMode(mPort, V10_raw);
     else Indio.analogReadMode(mPort, mA_raw);   
 }
@@ -33,7 +33,7 @@ void Port_AN_IN::Init()
     if(!mInitialized)
     {
         // DEBUG.println("Indio initialization");
-        Indio.setADCResolution(resolution);
+        Indio.setADCResolution(mResolution);
         if(mMode == VOLTAGESIGNAL) Indio.analogReadMode(mPort, V10_raw);
         else Indio.analogReadMode(mPort, mA_raw);
         mInitialized = true;
@@ -41,10 +41,10 @@ void Port_AN_IN::Init()
     
 }
 
-BMS_ERROR Port_AN_IN::Get(uint16_t* value)
+BMS_ERROR Port_AN_IN::Get(BMS_DATA_TYPE* value)
 {
     double temp = Indio.analogRead(mPort);
-    double UpperRange = double(65536);
+    double UpperRange = double(UINT16_MAX);
     // DEBUG.print("Indio Port:\t");
     // DEBUG.println(temp);
     if(mMode == CURRENTLOOP)
@@ -57,7 +57,7 @@ BMS_ERROR Port_AN_IN::Get(uint16_t* value)
         }
         else
         {
-            mLatestVal = uint16_t(((temp - PORT_AN_IN_CURRENTLOOP_LOW_READING) * UpperRange) / (4096.0 - PORT_AN_IN_CURRENTLOOP_LOW_READING));
+            mLatestVal = BMS_DATA_TYPE(((temp - PORT_AN_IN_CURRENTLOOP_LOW_READING) * double(BMS_DATA_MAXVAL)) / (4096.0 - PORT_AN_IN_CURRENTLOOP_LOW_READING));
             *value = mLatestVal;
         }
     }
