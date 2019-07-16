@@ -57,7 +57,7 @@ class Analogboard: public Entity
     void Setmode(uint8_t port, Mode mode);      // Change input mode (4-20mA / 0-10V)
     Mode Getmode(uint8_t port);                 // Returns the current input mode.
     // bool SetConfig();
-
+    
     private:
     
     uint8_t mADC1_addr = 0;     //I2C address of the first MCP3424 ADC

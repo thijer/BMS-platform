@@ -8,7 +8,7 @@ class Entity
 	virtual void Maintain();
 	virtual void Init();
 	virtual BMS_ERROR GetError();
-	virtual void Update();
+	virtual void Update();			// deprecated
 	virtual void GetValue();
 	virtual void SetValue();
 	protected:

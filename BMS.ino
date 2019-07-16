@@ -31,9 +31,6 @@ void UpdateSerial();
 void setup()
 {
 	RegisterComponents();
-
-	
-	
 	// Initialize serial debugging
   	DEBUG.begin(115200);
 	delay(4000);
@@ -59,7 +56,6 @@ void loop()
 	// Measure update duration
 	uint64_t start_t = micros();
 	BMS.Get();
-	// BMS.Update();
 	uint64_t end_t = micros();
 	DEBUG.print("Update duration:\t");
 	DEBUG.println(uint32_t(end_t - start_t));
