@@ -8,10 +8,9 @@
 class Modbus_AN_OUT: public AN_OUT
 {
 	public:
-	Modbus_AN_OUT(ModbusDevice& Device, uint16_t Register);
+	Modbus_AN_OUT(ModbusDevice& Device, uint16_t Register, uint8_t nRegs = 1, bool wordshift  = false);
 	~Modbus_AN_OUT();
-	// void Set(uint16_t state);
-	BMS_ERROR Set(uint16_t state);
+	BMS_ERROR Set(BMS_DATA_TYPE state);
 	void Init();
 	
 	protected:
@@ -19,6 +18,8 @@ class Modbus_AN_OUT: public AN_OUT
 	bool mInitialized;
 	ModbusDevice* mDevice;
 	uint16_t mRegister;
+	uint8_t mNRegs;
+	bool mWordshift;
 };
 
 #endif

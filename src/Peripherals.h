@@ -12,11 +12,25 @@ Handler BMS;
 // comment out the features not used in the BMS
 // for the analogboard, specify the number of analogboards to be used in the BMS, 
 // in the range 0-3
-#define N_ANALOGBOARDS 0
+#define N_ANALOGBOARDS 1
 #define BMS_INDUSTRUINO
-// #define BMS_MODBUS
+#define BMS_MODBUS
 // #define BMS_MODBUSTCP
 // #define BMS_MODBUSRTU
+#define DATAVISUALIZATION
+
+#ifdef DATAVISUALIZATION
+	#include <Thing.h>
+	// Thingsboard data visualization required objects
+	EthernetClient HMIclient;
+	// const char* accesstoken = "L1hz0JFxReGQ7TUn5VQs";
+	Thing HMI("192.168.0.100", "L1hz0JFxReGQ7TUn5VQs");
+
+	DoubleProperty Pres1("Pressure Salt (mBar)", TELEMETRY);
+	DoubleProperty Pres2("Pressure Acid (mBar)", TELEMETRY);
+    StringProperty Henk1("Henk1", TELEMETRY);
+    
+#endif
 
 #ifdef BMS_INDUSTRUINO
     #include "Ports/Ports.h"
@@ -93,7 +107,7 @@ Handler BMS;
 #endif
 
 #if defined(BMS_MODBUSRTU) || defined(BMS_MODBUSTCP)
-    
+
 #endif
 
 #ifdef BMS_MODBUS
@@ -103,19 +117,16 @@ Handler BMS;
     #include "Modbus/ModbusRTUInitializer/ModbusRTUInitializer.h"
     
     #define BMS_MODBUSRTU_BAUD 19200
-    EthernetClient HMIClient;
-    ModbusDevice HMIUnit(HMIClient, IPAddress(192,168,178,121));
-    ModbusDevice ConductivityUnit(240);
+    ModbusDevice ConductivityUnit(1);
     
     // HMI
         // all required registers from the conductivity unit
-        Modbus_AN_IN HOLDINGREG1(HMIUnit, 400001, HoldingReg);
+        // Modbus_AN_IN HOLDINGREG1(HMIUnit, 400001, HoldingReg);
     // 
 
-    // Conductivity unit
-        // all required registers from the conductivity unit
-        Modbus_AN_IN HOLDINGREG2(ConductivityUnit, 2, HoldingReg);
-        
+    // all required registers from the conductivity unit
+        Modbus_AN_IN ANALYSIS1(ConductivityUnit, 5701, HoldingReg, 2, true);
+        Sensor Conduct1("Cond. Base (mS/cm)", ANALYSIS1, 4000, 0, false);
     //
 #endif
 
@@ -129,6 +140,8 @@ Sensor Pressure2("Pressure2 (mBar)", AN1, 1600, 0);
 Sensor Pressure3("Pressure3 (mBar)", AN2, 1600, 0);
 Sensor Pressure4("Pressure4 (mBar)", AN3, 1600, 0);
 
+Sensor Flow201("FT201 (mBar)", AN0, 32000, 1800);
+
 // call this function in void setup();
 void RegisterComponents()
 {
@@ -136,16 +149,24 @@ void RegisterComponents()
         BMS.Add(EthInterface);
     #endif
 
+    #ifdef DATAVISUALIZATION
+		HMI.Init(HMIclient);
+		HMI.Register(Pres1);
+		HMI.Register(Pres2);
+	#endif
+    
     #ifdef BMS_MODBUS
         ModbusRTUClient.begin(BMS_MODBUSRTU_BAUD);
-        BMS.Add(HMIUnit);
+        // BMS.Add(HMIUnit);
         BMS.Add(ConductivityUnit);
+        BMS.Add(Conduct1);
     #endif
 
     #if N_ANALOGBOARDS > 0
         BMS.Add(Board1);
+        BMS.Add(FT201);
     #endif
-    
+
     #if N_ANALOGBOARDS > 1
         BMS.Add(Board2);
     #endif

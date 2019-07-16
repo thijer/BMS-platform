@@ -1,6 +1,6 @@
 #ifndef MODBUSDEVICE_H
 #define MODBUSDEVICE_H
-#include <ArduinoRS485.h>
+#include "../../ArduinoRS485/src/ArduinoRS485.h"
 #include "../../ArduinoModbus/src/ArduinoModbus.h"
 #include <errno.h>
 #include "stdint.h"

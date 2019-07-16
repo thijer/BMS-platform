@@ -6,7 +6,12 @@
 // with the exception of the no error error ERR_NO_BMS_ERROR.
 // 
 // Error format:        ERR_<group>_<error>
-#include "Indio_Includer.h"
+// #include "Indio_Includer.h"
+
+#define BMS_DATA_TYPE uint32_t
+#define BMS_DATA_MAXVAL UINT32_MAX
+#define BMS_DATA_N_WORDS 2
+#define BMS_DATA_N_BYTES 4
 
 #define DEBUG SerialUSB
 

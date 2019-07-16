@@ -6,7 +6,7 @@
 class AN_IN
 {
 	public:
-	virtual BMS_ERROR Get(uint16_t* value) = 0;
+	virtual BMS_ERROR Get(BMS_DATA_TYPE* value) = 0;
 	virtual void Init() = 0;
 	protected:
 	AN_IN();

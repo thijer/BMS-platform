@@ -14,12 +14,11 @@ class Actuator: public Entity
 	Actuator(const char* name, DIG_OUT& output);
 	Actuator(const char* name, AN_OUT& output, double UpperLimit, double LowerLimit);
 	~Actuator();
-	void SetRaw(uint16_t setpoint);
+	void SetRaw(BMS_DATA_TYPE setpoint);
 	void SetReal(double setpoint);
 	void SetBool(bool setpoint);
 	
 	// Entity function specializations
-	void Update();
 	void Maintain();
     void Init();
 	void SetValue();
@@ -34,9 +33,9 @@ class Actuator: public Entity
 	double mUpperLimit;
 	bool mMode;
 	BMS_ERROR mLatestError;
-	uint16_t Convert_Real_to_Raw(double value);
+	BMS_DATA_TYPE Convert_Real_to_Raw(double value);
 	const char* mName;
-	uint16_t mSetpoint;
+	BMS_DATA_TYPE mSetpoint;
 	AN_OUT* mAnOutput;
 	DIG_OUT* mDigOutput;
 };

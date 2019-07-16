@@ -24,9 +24,9 @@ void AnalogPort_AN_IN::Init()
     mBoard->Setmode(mPort, mMode);
 }
 
-BMS_ERROR AnalogPort_AN_IN::Get(uint16_t* value)
+BMS_ERROR AnalogPort_AN_IN::Get(BMS_DATA_TYPE* value)
 {
-    uint16_t tempValue;
+    BMS_DATA_TYPE tempValue;
     BMS_ERROR tempError = mBoard->Get(mPort, &tempValue);
     if(tempError == ERR_NO_BMS_ERROR)
     {

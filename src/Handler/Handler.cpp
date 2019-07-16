@@ -57,7 +57,7 @@ void Handler::Errors()
         BMS_ERROR error = Components.at(iter)->GetError();
         if(error != ERR_NO_BMS_ERROR)
         {
-
+            // Error has occured
         }
 
     }

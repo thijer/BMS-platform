@@ -12,7 +12,7 @@ class AnalogPort_AN_IN: public AN_IN
 	~AnalogPort_AN_IN();
 	void Init();
     void Setmode(Mode mode);
-    BMS_ERROR Get(uint16_t* value);
+    BMS_ERROR Get(BMS_DATA_TYPE* value);
 
 	protected:
 	
